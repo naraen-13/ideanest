@@ -77,32 +77,32 @@ export default function EditIdea() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">Edit Idea</h1>
+      <h1 className="text-3xl font-extrabold text-white tracking-tight mb-8">Edit Idea</h1>
 
       <form onSubmit={handleSubmit} className="space-y-8">
-        <div className="card p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-gray-900">Core Information</h2>
+        <div className="glass-card p-6 space-y-5">
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2"><span className="w-1.5 h-1.5 bg-electric-500 rounded-full" />Core Information</h2>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Title</label>
             <input className="input-field" required minLength={5} maxLength={150} value={form.title} onChange={(e) => update('title', e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Problem Statement</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Problem Statement</label>
             <textarea className="input-field" rows={4} required value={form.problem} onChange={(e) => update('problem', e.target.value)} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Solution</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Solution</label>
             <textarea className="input-field" rows={4} required value={form.solution} onChange={(e) => update('solution', e.target.value)} />
           </div>
           <div className="grid md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+              <label className="block text-sm font-medium text-surface-300 mb-1">Category</label>
               <select className="input-field" value={form.category} onChange={(e) => update('category', e.target.value)}>
                 {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Visibility</label>
+              <label className="block text-sm font-medium text-surface-300 mb-1">Visibility</label>
               <select className="input-field" value={form.visibility} onChange={(e) => update('visibility', e.target.value)}>
                 <option value="public">Public</option>
                 <option value="investors-only">Investors Only</option>
@@ -110,20 +110,20 @@ export default function EditIdea() {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+              <label className="block text-sm font-medium text-surface-300 mb-1">Status</label>
               <select className="input-field" value={form.status} onChange={(e) => update('status', e.target.value)}>
                 {STATUSES.map((s) => <option key={s} value={s} className="capitalize">{s}</option>)}
               </select>
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Tags (comma-separated)</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Tags (comma-separated)</label>
             <input className="input-field" value={form.tags} onChange={(e) => update('tags', e.target.value)} />
           </div>
         </div>
 
-        <div className="card p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-gray-900">Market Analysis</h2>
+        <div className="glass-card p-6 space-y-5">
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2"><span className="w-1.5 h-1.5 bg-neon-500 rounded-full" />Market Analysis</h2>
           <div className="grid md:grid-cols-2 gap-4">
             <input className="input-field" placeholder="Target Audience" value={form.marketAnalysis.targetAudience} onChange={(e) => updateNested('marketAnalysis', 'targetAudience', e.target.value)} />
             <input className="input-field" placeholder="Market Size" value={form.marketAnalysis.marketSize} onChange={(e) => updateNested('marketAnalysis', 'marketSize', e.target.value)} />
@@ -132,8 +132,8 @@ export default function EditIdea() {
           <input className="input-field" placeholder="Competitors (comma-separated)" value={form.marketAnalysis.competitors} onChange={(e) => updateNested('marketAnalysis', 'competitors', e.target.value)} />
         </div>
 
-        <div className="card p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-gray-900">Monetization</h2>
+        <div className="glass-card p-6 space-y-5">
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2"><span className="w-1.5 h-1.5 bg-flame-500 rounded-full" />Monetization</h2>
           <div className="grid md:grid-cols-2 gap-4">
             <select className="input-field" value={form.monetization.model} onChange={(e) => updateNested('monetization', 'model', e.target.value)}>
               {MONETIZATION_MODELS.map((m) => <option key={m} value={m}>{m}</option>)}

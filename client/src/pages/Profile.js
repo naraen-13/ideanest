@@ -51,47 +51,47 @@ export default function Profile() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">Profile Settings</h1>
+      <h1 className="text-3xl font-extrabold text-white tracking-tight mb-8">Profile Settings</h1>
 
       {/* Profile Info */}
-      <form onSubmit={handleProfileUpdate} className="card p-6 space-y-5 mb-8">
-        <h2 className="text-lg font-semibold text-gray-900">Personal Information</h2>
+      <form onSubmit={handleProfileUpdate} className="glass-card p-6 space-y-5 mb-8">
+        <h2 className="text-lg font-semibold text-white">Personal Information</h2>
 
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center">
-            <span className="text-primary-700 font-bold text-2xl">{user?.name?.[0]?.toUpperCase()}</span>
+          <div className="w-16 h-16 bg-gradient-to-br from-electric-500 to-neon-500 rounded-2xl flex items-center justify-center shadow-glow-sm">
+            <span className="text-white font-bold text-2xl">{user?.name?.[0]?.toUpperCase()}</span>
           </div>
           <div>
-            <p className="font-semibold text-gray-900">{user?.name}</p>
-            <p className="text-sm text-gray-500">{user?.email} &middot; <span className="capitalize">{user?.role}</span></p>
+            <p className="font-semibold text-white">{user?.name}</p>
+            <p className="text-sm text-surface-400">{user?.email} &middot; <span className="capitalize">{user?.role}</span></p>
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <label className="block text-sm font-medium text-surface-300 mb-1">Full Name</label>
           <input className="input-field" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+          <label className="block text-sm font-medium text-surface-300 mb-1">Bio</label>
           <textarea className="input-field" rows={3} placeholder="Tell us about yourself" value={form.bio}
             onChange={(e) => setForm({ ...form, bio: e.target.value })} />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Skills (comma-separated)</label>
+          <label className="block text-sm font-medium text-surface-300 mb-1">Skills (comma-separated)</label>
           <input className="input-field" placeholder="react, node.js, product-management" value={form.skills}
             onChange={(e) => setForm({ ...form, skills: e.target.value })} />
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">LinkedIn</label>
             <input className="input-field" placeholder="https://linkedin.com/in/..." value={form.linkedin}
               onChange={(e) => setForm({ ...form, linkedin: e.target.value })} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Website</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Website</label>
             <input className="input-field" placeholder="https://yoursite.com" value={form.website}
               onChange={(e) => setForm({ ...form, website: e.target.value })} />
           </div>
@@ -103,23 +103,23 @@ export default function Profile() {
       </form>
 
       {/* Change Password */}
-      <form onSubmit={handlePasswordChange} className="card p-6 space-y-5">
-        <h2 className="text-lg font-semibold text-gray-900">Change Password</h2>
+      <form onSubmit={handlePasswordChange} className="glass-card p-6 space-y-5">
+        <h2 className="text-lg font-semibold text-white">Change Password</h2>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+          <label className="block text-sm font-medium text-surface-300 mb-1">Current Password</label>
           <input type="password" className="input-field" required value={passwordForm.currentPassword}
             onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })} />
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">New Password</label>
             <input type="password" className="input-field" required minLength={8} value={passwordForm.newPassword}
               onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1">Confirm New Password</label>
             <input type="password" className="input-field" required value={passwordForm.confirmPassword}
               onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })} />
           </div>

@@ -24,22 +24,28 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 relative">
+      {/* Ambient glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-electric-500/10 rounded-full blur-3xl" />
+
+      <div className="w-full max-w-md relative animate-slide-up">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-extrabold text-gray-900">Welcome back</h1>
-          <p className="text-gray-500 mt-2">Sign in to your IdeaNest account</p>
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-electric-500 to-neon-500 rounded-2xl mb-4 shadow-glow-md">
+            <span className="text-white font-bold text-xl">IN</span>
+          </div>
+          <h1 className="text-3xl font-extrabold text-white">Welcome back</h1>
+          <p className="text-surface-400 mt-2">Sign in to your IdeaNest account</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="card p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="glass-card p-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1.5">Email</label>
             <input type="email" className="input-field" placeholder="you@example.com" required
               value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-surface-300 mb-1.5">Password</label>
             <input type="password" className="input-field" placeholder="••••••••" required
               value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </div>
@@ -48,8 +54,8 @@ export default function Login() {
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
 
-          <p className="text-center text-sm text-gray-500">
-            Don't have an account? <Link to="/register" className="text-primary-600 font-medium hover:underline">Sign up</Link>
+          <p className="text-center text-sm text-surface-400">
+            Don't have an account? <Link to="/register" className="text-electric-400 font-medium hover:text-electric-300 transition-colors">Sign up</Link>
           </p>
         </form>
       </div>

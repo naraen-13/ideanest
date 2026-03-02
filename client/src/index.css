@@ -4,42 +4,111 @@
 
 @layer base {
   body {
-    @apply font-sans;
+    @apply font-sans bg-surface-950 text-gray-100 antialiased;
+  }
+
+  ::selection {
+    @apply bg-electric-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-700 rounded-full hover:bg-surface-600;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply relative bg-gradient-to-r from-electric-600 to-electric-500 text-white px-6 py-2.5 rounded-xl font-semibold
+      hover:from-electric-500 hover:to-electric-400 transition-all duration-300
+      focus:outline-none focus:ring-2 focus:ring-electric-500/50 focus:ring-offset-2 focus:ring-offset-surface-900
+      disabled:opacity-40 disabled:cursor-not-allowed
+      shadow-glow-sm hover:shadow-glow-md active:scale-[0.98];
   }
+
   .btn-secondary {
-    @apply bg-gray-100 text-gray-700 px-6 py-2.5 rounded-lg font-medium hover:bg-gray-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2;
+    @apply bg-surface-800/80 text-gray-300 px-6 py-2.5 rounded-xl font-semibold border border-surface-700/50
+      hover:bg-surface-700 hover:text-white hover:border-surface-600 transition-all duration-300
+      focus:outline-none focus:ring-2 focus:ring-surface-500/50 focus:ring-offset-2 focus:ring-offset-surface-900;
   }
+
   .btn-accent {
-    @apply bg-accent-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-accent-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+    @apply bg-gradient-to-r from-neon-600 to-neon-500 text-white px-6 py-2.5 rounded-xl font-semibold
+      hover:from-neon-500 hover:to-neon-400 transition-all duration-300
+      focus:outline-none focus:ring-2 focus:ring-neon-500/50 focus:ring-offset-2 focus:ring-offset-surface-900
+      shadow-glow-neon;
   }
+
   .btn-danger {
-    @apply bg-red-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-red-700 transition-colors duration-200;
+    @apply bg-red-600/90 text-white px-6 py-2.5 rounded-xl font-semibold
+      hover:bg-red-500 transition-all duration-300 active:scale-[0.98];
   }
+
   .input-field {
-    @apply w-full px-4 py-2.5 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+    @apply w-full px-4 py-3 bg-surface-800/60 border border-surface-700/50 rounded-xl text-gray-100
+      placeholder-surface-500 backdrop-blur-sm
+      focus:outline-none focus:ring-2 focus:ring-electric-500/40 focus:border-electric-500/50
+      transition-all duration-300 hover:border-surface-600;
   }
+
+  .glass-card {
+    @apply bg-surface-900/60 backdrop-blur-xl border border-surface-700/30 rounded-2xl
+      shadow-lg shadow-black/10 overflow-hidden transition-all duration-300;
+  }
+
   .card {
-    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200;
+    @apply bg-surface-900/60 backdrop-blur-xl border border-surface-700/30 rounded-2xl
+      shadow-lg shadow-black/10 overflow-hidden
+      hover:border-surface-600/50 hover:shadow-glow-sm transition-all duration-300;
   }
+
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
   }
+
   .badge-primary {
-    @apply badge bg-primary-100 text-primary-700;
+    @apply badge bg-electric-500/15 text-electric-400 border border-electric-500/20;
   }
+
   .badge-accent {
-    @apply badge bg-accent-100 text-accent-700;
+    @apply badge bg-neon-500/15 text-neon-400 border border-neon-500/20;
   }
+
   .badge-warning {
-    @apply badge bg-yellow-100 text-yellow-700;
+    @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/20;
   }
+
   .badge-danger {
-    @apply badge bg-red-100 text-red-700;
+    @apply badge bg-red-500/15 text-red-400 border border-red-500/20;
+  }
+
+  .badge-info {
+    @apply badge bg-sky-500/15 text-sky-400 border border-sky-500/20;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-extrabold tracking-tight;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-electric-400 via-neon-400 to-electric-400 bg-clip-text text-transparent;
+  }
+
+  .glass-panel {
+    @apply bg-surface-800/40 backdrop-blur-md border border-surface-700/30 rounded-2xl;
+  }
+
+  .hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-glow-md transition-all duration-300;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(99,102,241,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }

@@ -126,13 +126,13 @@ export default function AdminDashboard() {
   };
 
   if (loading) return <LoadingSpinner />;
-  if (!stats) return <p className="text-center py-20 text-gray-500">Unable to load data.</p>;
+  if (!stats) return <p className="text-center py-20 text-surface-500">Unable to load data.</p>;
 
   const statCards = [
-    { label: 'Total Users', value: stats.totalUsers, icon: UsersIcon, color: 'bg-blue-100 text-blue-600' },
-    { label: 'Total Ideas', value: stats.totalIdeas, icon: LightBulbIcon, color: 'bg-amber-100 text-amber-600' },
-    { label: 'Feedbacks', value: stats.totalFeedbacks, icon: ChatBubbleLeftEllipsisIcon, color: 'bg-green-100 text-green-600' },
-    { label: 'Investments', value: stats.totalInvestments, icon: CurrencyDollarIcon, color: 'bg-purple-100 text-purple-600' },
+    { label: 'Total Users', value: stats.totalUsers, icon: UsersIcon, color: 'bg-electric-500/15 text-electric-400' },
+    { label: 'Total Ideas', value: stats.totalIdeas, icon: LightBulbIcon, color: 'bg-amber-500/15 text-amber-400' },
+    { label: 'Feedbacks', value: stats.totalFeedbacks, icon: ChatBubbleLeftEllipsisIcon, color: 'bg-neon-500/15 text-neon-400' },
+    { label: 'Investments', value: stats.totalInvestments, icon: CurrencyDollarIcon, color: 'bg-flame-500/15 text-flame-400' },
   ];
 
   const roleData = {
@@ -157,16 +157,16 @@ export default function AdminDashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-6">Admin Dashboard</h1>
+      <h1 className="text-3xl font-extrabold text-white tracking-tight mb-6">Admin Dashboard</h1>
 
       {/* Tabs */}
-      <div className="flex space-x-1 bg-gray-100 rounded-lg p-1 mb-8 w-fit">
+      <div className="flex space-x-1 bg-surface-800/60 rounded-xl p-1 mb-8 w-fit border border-surface-700/30">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-4 py-2 rounded-md text-sm font-medium transition ${
-              tab === t ? 'bg-white shadow text-primary-600' : 'text-gray-600 hover:text-gray-900'
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              tab === t ? 'bg-electric-600 text-white shadow-glow-sm' : 'text-surface-400 hover:text-white'
             }`}
           >
             {t}
@@ -185,8 +185,8 @@ export default function AdminDashboard() {
                   <s.icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-gray-900">{s.value}</p>
-                  <p className="text-sm text-gray-500">{s.label}</p>
+                  <p className="text-2xl font-bold text-white font-mono">{s.value}</p>
+                  <p className="text-sm text-surface-500">{s.label}</p>
                 </div>
               </div>
             ))}
@@ -195,26 +195,26 @@ export default function AdminDashboard() {
           {/* Charts */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="card p-6">
-              <h3 className="font-semibold mb-4">Users by Role</h3>
+              <h3 className="font-semibold text-white mb-4">Users by Role</h3>
               <div className="max-w-[250px] mx-auto">
-                <Doughnut data={roleData} options={{ plugins: { legend: { position: 'bottom' } } }} />
+                <Doughnut data={roleData} options={{ plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }} />
               </div>
             </div>
             <div className="card p-6">
-              <h3 className="font-semibold mb-4">Ideas by Status</h3>
+              <h3 className="font-semibold text-white mb-4">Ideas by Status</h3>
               <div className="max-w-[250px] mx-auto">
-                <Doughnut data={statusData} options={{ plugins: { legend: { position: 'bottom' } } }} />
+                <Doughnut data={statusData} options={{ plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }} />
               </div>
             </div>
           </div>
 
           {/* Recent Users */}
           <div className="card p-6">
-            <h3 className="font-semibold mb-4">Recent Users</h3>
+            <h3 className="font-semibold text-white mb-4">Recent Users</h3>
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-500 border-b">
+                  <tr className="text-left text-surface-500 border-b border-surface-700/50">
                     <th className="pb-2 pr-4">Name</th>
                     <th className="pb-2 pr-4">Email</th>
                     <th className="pb-2 pr-4">Role</th>
@@ -223,13 +223,13 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody>
                   {(stats.recentUsers || []).map((u) => (
-                    <tr key={u._id} className="border-b last:border-0">
-                      <td className="py-2 pr-4 font-medium">{u.name}</td>
-                      <td className="py-2 pr-4 text-gray-500">{u.email}</td>
+                    <tr key={u._id} className="border-b border-surface-800 last:border-0">
+                      <td className="py-2 pr-4 font-medium text-white">{u.name}</td>
+                      <td className="py-2 pr-4 text-surface-400">{u.email}</td>
                       <td className="py-2 pr-4">
                         <span className="badge badge-info">{u.role}</span>
                       </td>
-                      <td className="py-2 text-gray-400">{formatDate(u.createdAt)}</td>
+                      <td className="py-2 text-surface-500">{formatDate(u.createdAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -261,8 +261,8 @@ export default function AdminDashboard() {
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
-                <thead className="bg-gray-50">
-                  <tr className="text-left text-gray-500">
+                <thead className="bg-surface-800/60">
+                  <tr className="text-left text-surface-400">
                     <th className="px-4 py-3">Name</th>
                     <th className="px-4 py-3">Email</th>
                     <th className="px-4 py-3">Role</th>
@@ -273,14 +273,14 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody>
                   {users.map((u) => (
-                    <tr key={u._id} className="border-t">
-                      <td className="px-4 py-3 font-medium">{u.name}</td>
-                      <td className="px-4 py-3 text-gray-500">{u.email}</td>
+                    <tr key={u._id} className="border-t border-surface-800">
+                      <td className="px-4 py-3 font-medium text-white">{u.name}</td>
+                      <td className="px-4 py-3 text-surface-400">{u.email}</td>
                       <td className="px-4 py-3">
                         <select
                           value={u.role}
                           onChange={(e) => handleRoleChange(u._id, e.target.value)}
-                          className="text-xs border rounded px-2 py-1"
+                          className="text-xs border border-surface-700/50 bg-surface-800 text-surface-300 rounded-lg px-2 py-1"
                         >
                           <option value="user">User</option>
                           <option value="investor">Investor</option>
@@ -290,16 +290,16 @@ export default function AdminDashboard() {
                       <td className="px-4 py-3">
                         <button
                           onClick={() => handleToggleActive(u._id)}
-                          className={`text-xs px-2 py-1 rounded font-medium ${
-                            u.isActive !== false ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                          className={`text-xs px-2 py-1 rounded-lg font-medium ${
+                            u.isActive !== false ? 'bg-neon-500/15 text-neon-400' : 'bg-red-500/15 text-red-400'
                           }`}
                         >
                           {u.isActive !== false ? 'Active' : 'Inactive'}
                         </button>
                       </td>
-                      <td className="px-4 py-3 text-gray-400">{formatDate(u.createdAt)}</td>
+                      <td className="px-4 py-3 text-surface-500">{formatDate(u.createdAt)}</td>
                       <td className="px-4 py-3">
-                        <button onClick={() => handleDeleteUser(u._id)} className="p-1 hover:bg-red-50 rounded">
+                        <button onClick={() => handleDeleteUser(u._id)} className="p-1 hover:bg-red-500/10 rounded-lg transition-colors">
                           <TrashIcon className="w-4 h-4 text-red-400" />
                         </button>
                       </td>
@@ -317,8 +317,8 @@ export default function AdminDashboard() {
                 <button
                   key={i + 1}
                   onClick={() => fetchUsers(i + 1)}
-                  className={`px-3 py-1 rounded text-sm ${
-                    userPagination.page === i + 1 ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  className={`px-3 py-1 rounded-lg text-sm transition-all ${
+                    userPagination.page === i + 1 ? 'bg-electric-600 text-white shadow-glow-sm' : 'bg-surface-800 text-surface-400 border border-surface-700/50 hover:text-white'
                   }`}
                 >
                   {i + 1}
@@ -332,12 +332,12 @@ export default function AdminDashboard() {
       {/* Ideas Moderation Tab */}
       {tab === 'Ideas' && (
         <div className="space-y-4">
-          <h3 className="font-semibold text-lg">Top Ideas (by Validation Score)</h3>
+          <h3 className="font-semibold text-lg text-white">Top Ideas (by Validation Score)</h3>
           <div className="card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="min-w-full text-sm">
-                <thead className="bg-gray-50">
-                  <tr className="text-left text-gray-500">
+                <thead className="bg-surface-800/60">
+                  <tr className="text-left text-surface-400">
                     <th className="px-4 py-3">Title</th>
                     <th className="px-4 py-3">Creator</th>
                     <th className="px-4 py-3">Score</th>
@@ -347,11 +347,11 @@ export default function AdminDashboard() {
                 </thead>
                 <tbody>
                   {(stats.topIdeas || []).map((idea) => (
-                    <tr key={idea._id} className="border-t">
-                      <td className="px-4 py-3 font-medium max-w-[200px] truncate">{idea.title}</td>
-                      <td className="px-4 py-3 text-gray-500">{idea.creator?.name}</td>
+                    <tr key={idea._id} className="border-t border-surface-800">
+                      <td className="px-4 py-3 font-medium max-w-[200px] truncate text-white">{idea.title}</td>
+                      <td className="px-4 py-3 text-surface-400">{idea.creator?.name}</td>
                       <td className="px-4 py-3">
-                        <span className="font-bold text-primary-600">{idea.validationScore}</span>
+                        <span className="font-bold text-electric-400 font-mono">{idea.validationScore}</span>
                       </td>
                       <td className="px-4 py-3">
                         <span className="badge badge-info">{idea.status}</span>
@@ -360,7 +360,7 @@ export default function AdminDashboard() {
                         <select
                           value={idea.status}
                           onChange={(e) => handleModerate(idea._id, e.target.value)}
-                          className="text-xs border rounded px-2 py-1"
+                          className="text-xs border border-surface-700/50 bg-surface-800 text-surface-300 rounded-lg px-2 py-1"
                         >
                           <option value="draft">Draft</option>
                           <option value="submitted">Submitted</option>
@@ -383,7 +383,7 @@ export default function AdminDashboard() {
       {/* Analytics Tab */}
       {tab === 'Analytics' && (
         <div className="space-y-6">
-          <h3 className="font-semibold text-lg">Growth Analytics (Last 30 Days)</h3>
+          <h3 className="font-semibold text-lg text-white">Growth Analytics (Last 30 Days)</h3>
           {!growth ? (
             <LoadingSpinner text="Loading analytics..." />
           ) : (
@@ -425,11 +425,12 @@ export default function AdminDashboard() {
                 options={{
                   responsive: true,
                   plugins: {
-                    legend: { position: 'top' },
+                    legend: { position: 'top', labels: { color: '#94a3b8' } },
                     title: { display: false },
                   },
                   scales: {
-                    y: { beginAtZero: true, ticks: { stepSize: 1 } },
+                    y: { beginAtZero: true, ticks: { stepSize: 1, color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+                    x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(148,163,184,0.1)' } },
                   },
                 }}
               />

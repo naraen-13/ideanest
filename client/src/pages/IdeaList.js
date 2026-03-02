@@ -48,39 +48,41 @@ export default function IdeaList() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900">Explore Ideas</h1>
-          <p className="text-gray-500 mt-1">Discover innovative startup ideas from our community</p>
+          <h1 className="section-title text-white">Explore Ideas</h1>
+          <p className="text-surface-400 mt-1">Discover innovative startup ideas from our community</p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-8">
-        <div className="relative flex-1">
-          <input
-            type="text"
-            className="input-field pl-10"
-            placeholder="Search ideas..."
-            defaultValue={search}
-            onKeyDown={(e) => e.key === 'Enter' && updateParams('search', e.target.value)}
-          />
-          <svg className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
+      <div className="glass-card p-4 mb-8">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <input
+              type="text"
+              className="input-field pl-10"
+              placeholder="Search ideas..."
+              defaultValue={search}
+              onKeyDown={(e) => e.key === 'Enter' && updateParams('search', e.target.value)}
+            />
+            <svg className="w-4 h-4 text-surface-500 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <select className="input-field w-auto" value={category} onChange={(e) => updateParams('category', e.target.value)}>
+            <option value="">All Categories</option>
+            {CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>{c.label}</option>
+            ))}
+          </select>
+
+          <select className="input-field w-auto" value={sortBy} onChange={(e) => updateParams('sortBy', e.target.value)}>
+            <option value="createdAt">Newest</option>
+            <option value="upvotes">Most Voted</option>
+            <option value="validationScore">Top Validated</option>
+            <option value="viewCount">Most Viewed</option>
+          </select>
         </div>
-
-        <select className="input-field w-auto" value={category} onChange={(e) => updateParams('category', e.target.value)}>
-          <option value="">All Categories</option>
-          {CATEGORIES.map((c) => (
-            <option key={c.value} value={c.value}>{c.label}</option>
-          ))}
-        </select>
-
-        <select className="input-field w-auto" value={sortBy} onChange={(e) => updateParams('sortBy', e.target.value)}>
-          <option value="createdAt">Newest</option>
-          <option value="upvotes">Most Voted</option>
-          <option value="validationScore">Top Validated</option>
-          <option value="viewCount">Most Viewed</option>
-        </select>
       </div>
 
       {/* Grid */}
@@ -88,8 +90,8 @@ export default function IdeaList() {
         <LoadingSpinner />
       ) : ideas.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-gray-400 text-lg">No ideas found</p>
-          <p className="text-gray-400 text-sm mt-1">Try adjusting your filters</p>
+          <p className="text-surface-500 text-lg">No ideas found</p>
+          <p className="text-surface-600 text-sm mt-1">Try adjusting your filters</p>
         </div>
       ) : (
         <>
@@ -106,8 +108,8 @@ export default function IdeaList() {
                 <button
                   key={p}
                   onClick={() => updateParams('page', p)}
-                  className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                    p === page ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  className={`px-3.5 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                    p === page ? 'bg-electric-600 text-white shadow-glow-sm' : 'bg-surface-800 text-surface-400 hover:bg-surface-700 border border-surface-700/50'
                   }`}
                 >
                   {p}
