@@ -1,7 +1,8 @@
 import axios from 'axios';
 
+// Use environment variable in production, proxy in development
 const API = axios.create({
-  baseURL: '/api',
+  baseURL: process.env.REACT_APP_API_URL || '/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
